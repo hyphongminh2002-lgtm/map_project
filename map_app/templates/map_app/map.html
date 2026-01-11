@@ -1,0 +1,104 @@
+
+<!-- map_app/templates/map_app/map.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MAP</title>
+    <style>
+        h2 {
+            position: fixed;
+            top: 0;
+            width: 50%;
+            background: white;
+            padding: 5px;
+            border-bottom: 1px solid #ccc;
+            z-index: 100;
+        }
+
+        .content-wrapper {
+            margin-top: 0px;
+            padding: 10px;
+        }
+
+        .map-box {
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            height: 400px;
+            overflow: auto;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Phần tiêu đề (thẻ cố định) -->
+    <h2>
+        <div style="margin-bottom: 5px;">
+            <a href="?tab=1"><button>🌍 Bản đồ Folium</button></a>
+            <a href="?tab=2"><button>Tab 2</button></a>
+        </div>
+
+        {% if selected_tab == "1" %}
+            <form method="post" enctype="multipart/form-data" id="upload-form" style="display: inline;">
+                {% csrf_token %}
+                <label style="font-size: 14px;">📁 Import .txt:</label>
+                <input type="file" name="datafile" accept=".txt" required onchange="document.getElementById('upload-form').submit();">
+            </form>
+
+            <!-- ✅ Nút Reset kế bên, gửi GET với ?reset=1 -->
+            <a href="?tab=1&reset=1" style="margin-left: 2px;">
+                <button>🔄 Reset</button>
+            </a>        
+        {% endif %}
+
+    </h2>
+
+    <div class="content-wrapper" style="display: flex; margin-top: 90px;">
+
+    <!-- Cột trái cố định 
+    <div class="sidebar" style="
+        position: fixed;
+        top: 120px;
+        left: 0;
+        width: 150px;
+        height: calc(100% - 120px);
+        background: #f2f2f2;
+        padding: 15px;
+        border-right: 1px solid #ccc;
+        overflow-y: auto;
+    ">
+        <!-- ✅ FORM checkbox riêng 
+    <form method="post">
+        {% csrf_token %}
+        <h3>🔧 Tùy chọn</h3>
+        <label><input type="checkbox" name="show_all" checked> Hiện tất cả trạm </label><br>
+
+        
+    </form> 
+
+    </div> -->
+
+    <div class="map-box" style="
+        margin-left: 170px;
+        width: calc(100% - 190px); 
+        border: 2px solid #ccc;
+        border-radius: 10px;
+        padding: 10px;
+        min-height: 600px;
+        background-color: #f9f9f9;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        ">
+        {{ content|safe }}
+    </div>
+
+    </div>
+
+</body>
+</html>
